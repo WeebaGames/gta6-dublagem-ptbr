@@ -98,7 +98,7 @@
           <li>No painel, clique em <strong>MCP e API</strong> (no menu lateral esquerdo, embaixo).</li>
           <li>Clique em <strong>Chaves de API</strong> e depois em <strong>Criar Chaves</strong>.</li>
           <li>Na opção <strong>Dublagem</strong>, marque apenas <strong>Escrita</strong>.</li>
-          <li>Clique em <strong>Criar Chave</strong>, copie o código gerado e cole no campo acima.</li>
+          <li>Clique em <strong>Criar Chave</strong> e copie imediatamente o código começado por <strong>sk_</strong> exibido na janela (não copie o ID da lista).</li>
         </ol>
       </details>
     </section>
@@ -166,11 +166,18 @@
       const btn = document.getElementById("btnEnviar");
       const fb = document.getElementById("feedback");
       const apelido = document.getElementById("apelido").value;
-      const apiKey = document.getElementById("apiKey").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
+
+      fb.className = "msg";
+
+      if (!apiKey.startsWith("sk_")) {
+        fb.textContent = "Copie a chave secreta começada por 'sk_' exibida logo após criar a chave (e não o ID da lista).";
+        fb.className = "msg err";
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = "Validando na ElevenLabs...";
-      fb.className = "msg";
 
       try {
         const res = await fetch(SCRIPT_URL, {
