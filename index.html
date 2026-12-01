@@ -67,16 +67,16 @@
 
     <section class="card highlight-ok">
       <h2>
-        <span>Extração de Áudio (audio_concat.rpf)</span>
+        <span>Extração de Áudio do Jogo</span>
         <span class="badge-ok">✓ 100% Concluída</span>
       </h2>
       <div class="progress-wrap"><div class="progress-bar done"></div></div>
       <p class="sub">
-        Todo o banco de áudio do jogo em <strong>audio_concat.rpf</strong> já foi extraído com sucesso. Agora estamos na etapa de decodificação, triagem e identificação das falas dos personagens.
+        Todo o banco de áudio do jogo já foi extraído com sucesso. Agora estamos na etapa de conversão dos áudios para <strong>WAV</strong> e triagem das falas dos personagens.
       </p>
       <div class="milestone-meta">
-        <span>Arquivos extraídos: <strong>7.175 / 7.175 (.awc)</strong></span>
-        <span>Etapa atual: <strong>Decodificação e triagem de diálogos</strong></span>
+        <span>Arquivos extraídos: <strong>7.175 / 7.175</strong></span>
+        <span>Etapa atual: <strong>Convertendo áudio para WAV</strong></span>
       </div>
     </section>
 
@@ -153,7 +153,7 @@
         const pct = Math.min(100, Math.round((concl / tot) * 100));
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
-        document.getElementById("statusBadge").textContent = p.status_atual || "Extração concluída • Em triagem";
+        document.getElementById("statusBadge").textContent = p.status_atual || "Áudio extraído (100%) • Convertendo áudio para WAV";
         document.getElementById("pctTexto").textContent = pct + "%";
         document.getElementById("barraProgresso").style.width = pct + "%";
         document.getElementById("detalhesCenas").textContent = p.detalhes_cenas || "";
