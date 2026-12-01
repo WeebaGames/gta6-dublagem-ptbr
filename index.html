@@ -72,11 +72,11 @@
       </h2>
       <div class="progress-wrap"><div class="progress-bar done"></div></div>
       <p class="sub">
-        Todo o banco de áudio do jogo já foi extraído com sucesso. Agora estamos na etapa de conversão dos áudios para <strong>WAV</strong> e triagem das falas dos personagens.
+        Foram extraídos <strong>26.673 áudios</strong> prontos para triagem e dublagem. Agora estamos na etapa de identificação das falas dos personagens para iniciar a dublagem em PT-BR.
       </p>
       <div class="milestone-meta">
-        <span>Arquivos extraídos: <strong>7.175 / 7.175</strong></span>
-        <span>Etapa atual: <strong>Convertendo áudio para WAV</strong></span>
+        <span>Áudios extraídos para dublar: <strong>26.673</strong></span>
+        <span>Etapa atual: <strong>Triagem de falas e preparação para dublagem</strong></span>
       </div>
     </section>
 
@@ -89,8 +89,8 @@
       <p class="sub" id="detalhesCenas">Sincronizando métricas...</p>
 
       <div class="stats-grid">
-        <div class="stat"><span>Blocos Concluídos</span><strong id="statBlocos">0 / 0</strong></div>
-        <div class="stat"><span>Áudio Dublado</span><strong id="statMinutos">0 / 0 min</strong></div>
+        <div class="stat"><span>Áudios Dublados</span><strong id="statBlocos">0 / 26.673</strong></div>
+        <div class="stat"><span>Tempo Dublado</span><strong id="statMinutos">0 / 0 min</strong></div>
         <div class="stat"><span>Créditos na Fila</span><strong id="statFila">0</strong></div>
         <div class="stat"><span>Total Apoiado</span><strong id="statTotal">0</strong></div>
       </div>
@@ -153,12 +153,12 @@
         const pct = Math.min(100, Math.round((concl / tot) * 100));
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
-        document.getElementById("statusBadge").textContent = p.status_atual || "Áudio extraído (100%) • Convertendo áudio para WAV";
+        document.getElementById("statusBadge").textContent = p.status_atual || "26.673 áudios extraídos • Em triagem para dublagem";
         document.getElementById("pctTexto").textContent = pct + "%";
         document.getElementById("barraProgresso").style.width = pct + "%";
         document.getElementById("detalhesCenas").textContent = p.detalhes_cenas || "";
 
-        document.getElementById("statBlocos").textContent = `${concl} / ${p.blocos_totais || 0}`;
+        document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${(Number(p.blocos_totais) || 0).toLocaleString("pt-BR")}`;
         document.getElementById("statMinutos").textContent = `${p.minutos_dublados || 0} / ${p.minutos_totais || 0} min`;
         document.getElementById("statFila").textContent = (c.disponivel_fila || 0).toLocaleString("pt-BR");
         document.getElementById("statTotal").textContent = (c.total_doado || 0).toLocaleString("pt-BR");
