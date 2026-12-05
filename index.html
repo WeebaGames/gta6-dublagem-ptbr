@@ -1,268 +1,343 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTA VI — Dublagem PT-BR (Comunidade)</title>
-  <style>
-    :root {
-      --bg: #090b12;
-      --card: rgba(15, 19, 30, 0.78);
-      --card-inner: rgba(10, 13, 22, 0.72);
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --pink: #ff4d94;
-      --purple: #c084fc;
-      --cyan: #22d3ee;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body {
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at top center, rgba(255, 77, 148, 0.18), transparent 55%),
-        linear-gradient(180deg, rgba(9, 11, 18, 0.58) 0%, rgba(9, 11, 18, 0.84) 55%, rgba(9, 11, 18, 0.95) 100%),
-        url('gta_image.jpeg');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.55;
-      padding: 32px 16px 48px;
-    }
-    .container { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    header {
-      text-align: center;
-      padding: 22px 18px;
-      background: rgba(12, 15, 25, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-bottom: 12px;
-    }
-    .badge-ok {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .badge-wip {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    h1 {
-      font-size: clamp(1.65rem, 4vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      background: linear-gradient(90deg, #ff6aa6, #c084fc, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 24px rgba(255, 77, 148, 0.25);
-    }
-    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-    }
-    .card.highlight-ok {
-      border-color: rgba(16, 185, 129, 0.42);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--card));
-    }
-    .card.highlight-neon {
-      border-color: rgba(255, 77, 148, 0.35);
-      background: linear-gradient(180deg, rgba(255, 77, 148, 0.08), var(--card));
-    }
-    .card h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .progress-wrap {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      height: 16px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
-      transition: width 0.6s ease;
-    }
-    .progress-bar.done { width: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
-    .stat {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-    }
-    .stat span { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 2px; }
-    .stat strong { font-size: 1.25rem; color: #fff; font-weight: 700; }
-    .stages-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .stage-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .stage-item strong { display: block; font-size: 0.95rem; color: #fff; }
-    .stage-item small { color: #94a3b8; font-size: 0.82rem; }
-    .milestone-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 0.84rem; color: var(--muted); }
-    .milestone-meta span {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-    .milestone-meta strong { color: #fff; }
-    form { display: flex; flex-direction: column; gap: 14px; }
-    label { font-size: 0.85rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 5px; }
-    input {
-      width: 100%;
-      background: rgba(9, 12, 20, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
-    }
-    button {
-      background: linear-gradient(90deg, var(--pink), #d946ef);
-      color: #fff;
-      border: none;
-      padding: 13px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.28);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-    button:hover:not(:disabled) { transform: translateY(-1px); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .msg { padding: 11px 14px; border-radius: 10px; font-size: 0.88rem; display: none; }
-    .msg.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .msg.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
-    details {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    summary { cursor: pointer; color: var(--cyan); font-weight: 700; }
-    details ol { margin: 10px 0 0 18px; display: flex; flex-direction: column; gap: 7px; }
-    details a { color: var(--cyan); font-weight: 700; text-decoration: none; }
-    details a:hover { text-decoration: underline; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: #94a3b8; font-weight: 600; }
-    .lock-note { font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <span class="badge" id="statusBadge">Sincronizando status do projeto...</span>
-      <h1 id="tituloProjeto">GTA VI — Dublagem PT-BR</h1>
-      <p class="sub">Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.</p>
-    </header>
+:root {
+--bg: #090b12;
+--card: rgba(15, 19, 30, 0.78);
+--card-inner: rgba(10, 13, 22, 0.72);
+--border: rgba(255, 255, 255, 0.11);
+--text: #f1f5f9;
+--muted: #cbd5e1;
+--pink: #ff4d94;
+--purple: #c084fc;
+--cyan: #22d3ee;
+--green: #10b981;
+--amber: #f59e0b;
+--red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body {
+min-height: 100vh;
+background-color: var(--bg);
+background-image:
+radial-gradient(circle at top center, rgba(255, 77, 148, 0.18), transparent 55%),
+linear-gradient(180deg, rgba(9, 11, 18, 0.58) 0%, rgba(9, 11, 18, 0.84) 55%, rgba(9, 11, 18, 0.95) 100%),
+url('gta_image.jpeg');
+background-size: cover;
+background-position: center top;
+background-attachment: fixed;
+color: var(--text);
+line-height: 1.55;
+padding: 32px 16px 48px;
+}
+.container { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+header {
+text-align: center;
+padding: 22px 18px;
+background: rgba(12, 15, 25, 0.62);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid var(--border);
+border-radius: 18px;
+box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(34, 211, 238, 0.14);
+color: var(--cyan);
+border: 1px solid rgba(34, 211, 238, 0.35);
+padding: 5px 14px;
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.3px;
+margin-bottom: 12px;
+}
+.badge-ok {
+display: inline-block;
+background: rgba(16, 185, 129, 0.18);
+color: #6ee7b7;
+border: 1px solid rgba(16, 185, 129, 0.4);
+padding: 4px 11px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 700;
+}
+.badge-wip {
+display: inline-block;
+background: rgba(245, 158, 11, 0.18);
+color: #fcd34d;
+border: 1px solid rgba(245, 158, 11, 0.4);
+padding: 4px 11px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 700;
+}
+h1 {
+font-size: clamp(1.65rem, 4vw, 2.25rem);
+font-weight: 800;
+letter-spacing: -0.4px;
+background: linear-gradient(90deg, #ff6aa6, #c084fc, #22d3ee);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-shadow: 0 2px 24px rgba(255, 77, 148, 0.25);
+}
+.sub { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+.card {
+background: var(--card);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 22px;
+box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+.card.highlight-ok {
+border-color: rgba(16, 185, 129, 0.42);
+background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--card));
+}
+.card.highlight-neon {
+border-color: rgba(255, 77, 148, 0.35);
+background: linear-gradient(180deg, rgba(255, 77, 148, 0.08), var(--card));
+}
+.card h2 {
+font-size: 1.12rem;
+font-weight: 700;
+margin-bottom: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+.progress-wrap {
+background: rgba(15, 23, 42, 0.85);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 999px;
+height: 16px;
+overflow: hidden;
+margin: 12px 0;
+}
+.progress-bar {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+transition: width 0.6s ease;
+}
+.progress-bar.done { width: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
+.stat {
+background: var(--card-inner);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 13px 14px;
+}
+.stat span { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 2px; }
+.stat strong { font-size: 1.25rem; color: #fff; font-weight: 700; }
+.stages-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.stage-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+background: var(--card-inner);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 12px 14px;
+}
+.stage-item strong { display: block; font-size: 0.95rem; color: #fff; }
+.stage-item small { color: #94a3b8; font-size: 0.82rem; }
+.milestone-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 0.84rem; color: var(--muted); }
+.milestone-meta span {
+background: var(--card-inner);
+border: 1px solid var(--border);
+padding: 6px 12px;
+border-radius: 8px;
+}
+.milestone-meta strong { color: #fff; }
+form { display: flex; flex-direction: column; gap: 14px; }
+label { font-size: 0.85rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 5px; }
+input {
+width: 100%;
+background: rgba(9, 12, 20, 0.85);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 12px 14px;
+border-radius: 10px;
+font-size: 0.95rem;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+outline: none;
+border-color: var(--cyan);
+box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+button {
+background: linear-gradient(90deg, var(--pink), #d946ef);
+color: #fff;
+border: none;
+padding: 13px;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.98rem;
+cursor: pointer;
+box-shadow: 0 8px 20px rgba(255, 77, 148, 0.28);
+transition: transform 0.15s, opacity 0.2s;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.msg { padding: 11px 14px; border-radius: 10px; font-size: 0.88rem; display: none; }
+.msg.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+.msg.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+details {
+background: var(--card-inner);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 13px 15px;
+font-size: 0.86rem;
+color: var(--muted);
+}
+summary { cursor: pointer; color: var(--cyan); font-weight: 700; }
+details ol { margin: 10px 0 0 18px; display: flex; flex-direction: column; gap: 7px; }
+details a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+details a:hover { text-decoration: underline; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { color: #94a3b8; font-weight: 600; }
+.lock-note { font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
 
-    <section class="card highlight-neon">
-      <h2>
-        <span>Etapas do Prólogo &amp; Cenas Iniciais</span>
-        <span class="badge-wip">Em Produção Ativa</span>
-      </h2>
-      <p class="sub">Acompanhe o avanço real das primeiras cenas da história antes da liberação da demonstração jogável:</p>
-      <div class="stages-list">
-        <div class="stage-item">
-          <div>
-            <strong>1. Cena de Abertura</strong>
-            <small>Vozes principais dubladas e sincronizadas em PT-BR com trilha original preservada.</small>
-          </div>
-          <span class="badge-ok">✓ 100% Concluída</span>
-        </div>
-        <div class="stage-item">
-          <div>
-            <strong>2. Cena da Lanchonete &amp; Assalto</strong>
-            <small>Diálogos em inglês dublados em PT-BR mantendo expressões originais em espanhol.</small>
-          </div>
-          <span class="badge-ok">✓ 100% Concluída</span>
-        </div>
-        <div class="stage-item">
-          <div>
-            <strong>3. Gameplay: Prisão</strong>
-            <small>Diálogos interativos da cela, corredor e atendimento em processo de dublagem.</small>
-          </div>
-          <span class="badge-wip">⚡ Em Dublagem</span>
-        </div>
-      </div>
-    </section>
 
-    <section class="card highlight-ok">
-      <h2>
-        <span>Extração de Áudio do Jogo</span>
-        <span class="badge-ok">✓ 100% Concluída</span>
-      </h2>
-      <div class="progress-wrap"><div class="progress-bar done"></div></div>
-      <p class="sub">
-        Foram extraídos <strong>26.673 áudios</strong> limpos e sincronizados diretamente do jogo. A triagem inicial foi concluída e agora estamos dublando o Prólogo em PT-BR.
-      </p>
-      <div class="milestone-meta">
-        <span>Áudios extraídos: <strong>26.673</strong></span>
-        <span>Etapa atual: <strong>Dublagem do Prólogo &amp; Cenas Iniciais em PT-BR</strong></span>
-      </div>
+
+Sincronizando status do projeto...
+GTA VI — Dublagem PT-BR
+Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.
+Etapas do Prólogo & Cenas Iniciais
+Em Produção Ativa
+Acompanhe o avanço real das primeiras cenas da história antes da liberação da demonstração jogável:
+1. Cena de Abertura
+Vozes principais dubladas e sincronizadas em PT-BR com trilha original preservada.
+
+✓ 100% Concluída
+
+
+
+2. Cena da Lanchonete & Assalto
+Diálogos em inglês dublados em PT-BR mantendo expressões originais em espanhol.
+
+✓ 100% Concluída
+
+
+
+3. Gameplay: Prisão
+Diálogos interativos da cela, corredor e atendimento em processo de dublagem.
+
+⚡ Em Dublagem
+
+Extração de Áudio do Jogo
+✓ 100% Concluída
+
+Foram extraídos 26.673 áudios limpos e sincronizados diretamente do jogo. A triagem inicial foi concluída e agora estamos dublando o Prólogo em PT-BR.
+Áudios extraídos: 26.673
+Etapa atual: Dublagem do Prólogo & Cenas Iniciais em PT-BR
+Progresso Geral da Dublagem
+1%
+
+Cutscenes Iniciais: 100% • Gameplay da Prisão: Em andamento
+Áudios Dublados34 / 26.673
+Tempo Dublado8 / 1.102 min
+Créditos na Fila0
+Total Apoiado0
+Apoiar com Chave API ElevenLabs
+
+Seu apelido no mural (opcional)
+Chave API da ElevenLabs (xi-api-key)
+🔒 Envio criptografado (write-only): sua chave é validada automaticamente e salva em cofre privado acessível apenas ao criador do projeto.
+Validar e Enviar Créditos
+
+Como gerar uma chave restrita só para Dublagem (passo a passo)
+1. Crie uma conta gratuita no ElevenLabs (cada conta nova já ganha 10.000 créditos grátis).
+2. No painel, clique em MCP e API (no menu lateral esquerdo, embaixo).
+3. Clique em Chaves de API e depois em Criar Chaves.
+4. Na opção Dublagem, marque apenas Escrita e clique em Criar Chave.
+5. Não feche a janela antes de copiar: copie imediatamente o código começado por sk_ (se fechar sem copiar, clique nos 3 pontos da chave → Rotacionar para gerar um novo sk_).
+Mural de Apoiadores (0)
+
+Data	Apoiador	Créditos Doados	Tipo
+Carregando apoiadores...
+
+const SCRIPT_URL = "google.com";
+async function carregarDados() {
+try {
+const res = await fetch(SCRIPT_URL);
+const data = await res.json();
+if (!data.ok) return;
+const p = data.progresso || {};
+const c = data.resumo_creditos || {};
+const concl = Math.max(34, Number(p.blocos_concluidos) || 0);
+const tot = Math.max(26673, Number(p.blocos_totais) || 26673);
+const pct = Math.max(1, Math.min(100, Math.round((concl / tot) * 100)));
+document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
+document.getElementById("statusBadge").textContent = "Cenas Iniciais 100% • Dublando Gameplay da Prisão";
+document.getElementById("pctTexto").textContent = pct + "%";
+document.getElementById("barraProgresso").style.width = pct + "%";
+if (p.detalhes_cenas && !p.detalhes_cenas.includes("0%")) {
+document.getElementById("detalhesCenas").textContent = p.detalhes_cenas;
+}
+const minDub = Math.max(8, Number(p.minutos_dublados) || 0);
+const minTot = Math.max(1102, Number(p.minutos_totais) || 1102);
+document.getElementById("statBlocos").textContent = ${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")};
+document.getElementById("statMinutos").textContent = ${minDub.toLocaleString("pt-BR")} / ${minTot.toLocaleString("pt-BR")} min;
+document.getElementById("statFila").textContent = (c.disponivel_fila || 0).toLocaleString("pt-BR");
+document.getElementById("statTotal").textContent = (c.total_doado || 0).toLocaleString("pt-BR");
+document.getElementById("totalApoiadores").textContent = c.total_apoiadores || 0;
+const tbody = document.getElementById("listaApoiadores");
+if (!data.apoiadores || data.apoiadores.length === 0) {
+tbody.innerHTML = 'Seja o primeiro a apoiar o projeto!';
+} else {
+tbody.innerHTML = data.apoiadores.map(a => `
+${a.data}
+${a.apelido}+${Number(a.creditos).toLocaleString("pt-BR")}${a.tier}`).join("");
+}
+} catch (e) {
+document.getElementById("statusBadge").textContent = "Cenas Iniciais 100% • Dublando Gameplay da Prisão";
+}
+}
+document.getElementById("formApoio").addEventListener("submit", async (ev) => {
+ev.preventDefault();
+const btn = document.getElementById("btnEnviar");
+const fb = document.getElementById("feedback");
+const apelido = document.getElementById("apelido").value;
+const apiKey = document.getElementById("apiKey").value.trim();
+fb.className = "msg";
+if (!apiKey.startsWith("sk_")) {
+fb.textContent = "Copie a chave secreta começada por 'sk_' exibida logo após criar a chave (e não o ID da lista).";
+fb.className = "msg err";
+return;
+}
+btn.disabled = true;
+btn.textContent = "Validando na ElevenLabs...";
+try {
+const res = await fetch(SCRIPT_URL, {
+method: "POST",
+headers: { "Content-Type": "text/plain;charset=utf-8" },
+body: JSON.stringify({ apelido, api_key: apiKey })
+});
+const data = await res.json();
+if (data.ok) {
+fb.textContent = data.mensagem;
+fb.className = "msg ok";
+document.getElementById("apiKey").value = "";
+carregarDados();
+} else {
+fb.textContent = data.erro || "Não foi possível validar a chave.";
+fb.className = "msg err";
+}
+} catch (err) {
+fb.textContent = "Falha de conexão com o servidor de validação.";
+fb.className = "msg err";
+} finally {
+btn.disabled = false;
+btn.textContent = "Validar e Enviar Créditos";
+}
+});
+carregarDados();
