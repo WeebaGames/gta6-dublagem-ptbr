@@ -174,7 +174,8 @@
         const p = data.progresso || {};
         const c = data.resumo_creditos || {};
         const concl = Math.max(34, Number(p.blocos_concluidos) || 0);
-        const tot = Math.max(26673, Number(p.blocos_totais) || 26673);
+        const tot = Number(p.blocos_totais) || 580;
+
         const pct = Math.max(1, Math.min(100, Math.round((concl / tot) * 100)));
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
@@ -187,7 +188,8 @@
         }
 
         const minDub = Math.max(8, Number(p.minutos_dublados) || 0);
-        const minTot = Math.max(1102, Number(p.minutos_totais) || 1102);
+        const minTot = Number(p.minutos_totais) || 24;
+
 
         document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
         document.getElementById("statMinutos").textContent = `${minDub.toLocaleString("pt-BR")} / ${minTot.toLocaleString("pt-BR")} min`;
