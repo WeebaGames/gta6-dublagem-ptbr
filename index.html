@@ -97,12 +97,11 @@
       font-weight: 700; font-size: 15px; padding: 13px 24px;
       border-radius: 10px; text-decoration: none; margin-top: 14px;
     }
-    .pix-qr {
-      flex: 0 0 auto; background: #ffffff; padding: 12px;
-      border-radius: 14px; text-align: center; margin: 0 auto;
+    .pix-widget-wrap {
+      flex: 0 0 auto;
+      margin: 0 auto;
+      line-height: 0;
     }
-    .pix-qr img { display: block; width: 160px; height: 160px; }
-    .pix-qr span { display: block; color: #111827; font-size: 12px; font-weight: 700; margin-top: 6px; }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
     input {
@@ -207,13 +206,21 @@
         <p style="color: var(--muted); font-size: 14.5px; margin-top: 6px;">
           Quer ajudar a acelerar a dublagem sem precisar criar conta na ElevenLabs? Envie qualquer valor pelo <strong>LivePix (@weebagames)</strong> — todo apoio vai direto para os créditos de voz IA e armazenamento das próximas cenas.
         </p>
-        <a href="https://livepix.gg/weebagames" target="_blank" rel="noopener noreferrer" class="pix-btn">
+        <a href="https://livepix.gg" target="_blank" rel="noopener noreferrer" class="pix-btn">
           Apoiar via Pix (livepix.gg/weebagames)
         </a>
       </div>
-      <div class="pix-qr">
-        <img src="https://qrserver.com" alt="QR Code LivePix @weebagames" />
-        <span>@weebagames</span>
+      <div class="pix-widget-wrap">
+        <iframe
+          src="https://livepix.gg"
+          width="240"
+          height="330"
+          frameborder="0"
+          scrolling="no"
+          allowtransparency="true"
+          style="border: none; overflow: hidden; background: transparent; display: block;"
+          title="Widget LivePix @weebagames">
+        </iframe>
       </div>
     </section>
     <section id="apoio-elevenlabs">
@@ -271,6 +278,292 @@
     </section>
   </div>
 
-  <!-- Cole aqui o seu <script>...</script> original de integração com o Google Apps Script -->
+  const NOME_ABA_CHAVES = "Chaves";         // 100% privada (nunca lida pelo doGet)
+const NOME_ABA_PROGRESSO = "Progresso";   // Métricas públicas do projeto
+const NOME_ABA_APOIADORES = "Apoiadores"; // Mural público sem chaves
+
+function setupPlanilha() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let abaChaves = ss.getSheetByName(NOME_ABA_CHAVES);
+  if (!abaChaves) {
+    abaChaves = ss.insertSheet(NOME_ABA_CHAVES);
+    abaChaves.appendRow([
+      "Data_Cadastro",
+      "Apelido",
+      "Chave_API",
+      "Hash_SHA256",
+      "Creditos_Iniciais",
+      "Creditos_Restantes",
+      "Tier",
+      "Status",
+      "Proxima_Renovacao"
+    ]);
+    abaChaves.setFrozenRows(1);
+  } else if (!abaChaves.getRange(1, 9).getValue()) {
+    abaChaves.getRange(1, 9).setValue("Proxima_Renovacao");
+  }
+
+  let abaProg = ss.getSheetByName(NOME_ABA_PROGRESSO);
+  if (!abaProg) {
+    abaProg = ss.insertSheet(NOME_ABA_PROGRESSO);
+    abaProg.appendRow(["Chave", "Valor"]);
+    abaProg.appendRow(["projeto", "GTA VI — Dublagem PT-BR (Prólogo & Início)"]);
+    abaProg.appendRow(["status_atual", "Cenas Iniciais 100% • Dublando Gameplay da Prisão"]);
+    abaProg.appendRow(["blocos_concluidos", 0]);
+    abaProg.appendRow(["blocos_totais", 580]);
+    abaProg.appendRow(["minutos_dublados", 0]);
+    abaProg.appendRow(["minutos_totais", 24]);
+    abaProg.appendRow(["detalhes_cenas", "Abertura & Lanchonete: 100% • Gameplay da Prisão: Em andamento"]);
+    abaProg.appendRow(["ultima_atualizacao", Utilities.formatDate(new Date(), "America/Sao_Paulo", "dd/MM/yyyy HH:mm")]);
+    abaProg.setFrozenRows(1);
+  }
+
+  let abaApoio = ss.getSheetByName(NOME_ABA_APOIADORES);
+  if (!abaApoio) {
+    abaApoio = ss.insertSheet(NOME_ABA_APOIADORES);
+    abaApoio.appendRow(["Data", "Apelido", "Creditos_Doados", "Tier"]);
+    abaApoio.setFrozenRows(1);
+  }
+}
+
+function hashChave(chave) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, chave);
+  return digest.map(b => ("0" + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join("");
+}
+
+function responderJSON(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function extrairDetalheErro(texto) {
+  try {
+    const obj = JSON.parse(texto);
+    if (obj.detail && obj.detail.message) return obj.detail.message;
+    if (typeof obj.detail === "string") return obj.detail;
+    return texto.slice(0, 140);
+  } catch (e) {
+    return texto.slice(0, 140);
+  }
+}
+
+function calcularProximaRenovacao(dataBase) {
+  const prox = new Date(dataBase.getTime() + 31 * 24 * 60 * 60 * 1000);
+  return Utilities.formatDate(prox, "America/Sao_Paulo", "dd/MM/yyyy HH:mm");
+}
+
+function parseDataBR(str) {
+  const s = String(str || "").trim();
+  if (s.length < 10) return null;
+  const partes = s.split(" ")[0].split("/");
+  if (partes.length !== 3) return null;
+  const dt = new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0]));
+  return isNaN(dt.getTime()) ? null : dt;
+}
+
+function reciclarChavesMensais() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const shCh = ss.getSheetByName(NOME_ABA_CHAVES);
+  if (!shCh || shCh.getLastRow() < 2) return;
+
+  if (!shCh.getRange(1, 9).getValue()) {
+    shCh.getRange(1, 9).setValue("Proxima_Renovacao");
+  }
+
+  const rows = shCh.getDataRange().getValues();
+  const agora = new Date();
+
+  for (let r = 1; r < rows.length; r++) {
+    const status = String(rows[r][7] || "").trim().toLowerCase();
+    const dtCadastro = parseDataBR(rows[r][0]);
+    let dtRenovacao = parseDataBR(rows[r][8]);
+
+    if (!dtRenovacao && dtCadastro) {
+      dtRenovacao = new Date(dtCadastro.getTime() + 31 * 24 * 60 * 60 * 1000);
+      shCh.getRange(r + 1, 9).setValue(Utilities.formatDate(dtRenovacao, "America/Sao_Paulo", "dd/MM/yyyy HH:mm"));
+    }
+
+    if (status === "esgotada" && dtRenovacao && agora.getTime() >= dtRenovacao.getTime()) {
+      const credIniciais = Number(rows[r][4]) || 10000;
+      shCh.getRange(r + 1, 6).setValue(credIniciais);
+      shCh.getRange(r + 1, 8).setValue("ativa");
+      shCh.getRange(r + 1, 9).setValue(calcularProximaRenovacao(agora));
+    }
+  }
+}
+
+function doGet(e) {
+  setupPlanilha();
+  reciclarChavesMensais();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const dadosProg = ss.getSheetByName(NOME_ABA_PROGRESSO).getDataRange().getValues();
+  const progresso = {};
+  for (let i = 1; i < dadosProg.length; i++) {
+    if (dadosProg[i][0]) progresso[String(dadosProg[i][0]).trim()] = dadosProg[i][1];
+  }
+
+  const dadosChaves = ss.getSheetByName(NOME_ABA_CHAVES).getDataRange().getValues();
+  let disponivelFila = 0;
+  for (let i = 1; i < dadosChaves.length; i++) {
+    const status = String(dadosChaves[i][7] || "").toLowerCase();
+    const rest = Number(dadosChaves[i][5]) || 0;
+    if (status === "ativa" && rest > 0) disponivelFila += rest;
+  }
+
+  const dadosApoio = ss.getSheetByName(NOME_ABA_APOIADORES).getDataRange().getValues();
+  let totalDoado = 0;
+  const apoiadores = [];
+  for (let i = 1; i < dadosApoio.length; i++) {
+    const cred = Number(dadosApoio[i][2]) || 0;
+    totalDoado += cred;
+    apoiadores.push({
+      data: dadosApoio[i][0],
+      apelido: dadosApoio[i][1],
+      creditos: cred,
+      tier: dadosApoio[i][3]
+    });
+  }
+
+  return responderJSON({
+    ok: true,
+    progresso: progresso,
+    resumo_creditos: {
+      disponivel_fila: disponivelFila,
+      total_doado: totalDoado,
+      total_apoiadores: apoiadores.length
+    },
+    apoiadores: apoiadores.reverse().slice(0, 30)
+  });
+}
+function doPost(e) {
+  setupPlanilha();
+  try {
+    const body = JSON.parse(e.postData.contents || "{}");
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Sincronização automática enviada pelo script Python do WSL
+    if (body.acao === "atualizar_progresso") {
+      const shProg = ss.getSheetByName(NOME_ABA_PROGRESSO);
+      if (shProg && body.dados) {
+        const vals = shProg.getDataRange().getValues();
+        for (let i = 0; i < vals.length; i++) {
+          const k = String(vals[i][0]).trim();
+          if (body.dados[k] !== undefined) {
+            shProg.getRange(i + 1, 2).setValue(body.dados[k]);
+          }
+        }
+      }
+      const shCh = ss.getSheetByName(NOME_ABA_CHAVES);
+      if (shCh && (body.chave_ativa || body.chave_esgotada)) {
+        const rows = shCh.getDataRange().getValues();
+        for (let r = 1; r < rows.length; r++) {
+          const chLinha = String(rows[r][2]).trim();
+          if (body.chave_esgotada && chLinha === body.chave_esgotada) {
+            shCh.getRange(r + 1, 6).setValue(0);
+            shCh.getRange(r + 1, 8).setValue("esgotada");
+          } else if (body.chave_ativa && chLinha === body.chave_ativa && body.creditos_gastos) {
+            const atual = Number(rows[r][5]) || 0;
+            const novoSaldo = Math.max(0, atual - Number(body.creditos_gastos));
+            shCh.getRange(r + 1, 6).setValue(novoSaldo);
+          }
+        }
+      }
+      return responderJSON({ ok: true });
+    }
+
+    const apiKey = String(body.api_key || "").trim();
+    let apelido = String(body.apelido || "Anônimo").trim().replace(/[<>]/g, "").slice(0, 28);
+    if (!apelido) apelido = "Anônimo";
+
+    if (!apiKey || !apiKey.startsWith("sk_") || apiKey.length < 20) {
+      return responderJSON({ ok: false, erro: "Formato inválido. Cole a chave secreta começada por 'sk_'." });
+    }
+
+    const abaChaves = ss.getSheetByName(NOME_ABA_CHAVES);
+    const hash = hashChave(apiKey);
+
+    const hashesExistentes = abaChaves.getRange("D2:D" + Math.max(2, abaChaves.getLastRow())).getValues().flat();
+    if (hashesExistentes.includes(hash)) {
+      return responderJSON({ ok: false, erro: "Essa chave API já foi registrada no cofre do projeto." });
+    }
+
+    const respSub = UrlFetchApp.fetch("https://elevenlabs.io", {
+      method: "get",
+      headers: { "xi-api-key": apiKey },
+      muteHttpExceptions: true
+    });
+
+    let disponivel = 10000;
+    let tier = "restrita (dublagem)";
+
+    const subCode = respSub.getResponseCode();
+    const subText = respSub.getContentText().trim();
+
+    if (subCode === 200 && subText.startsWith("{")) {
+      const sub = JSON.parse(subText);
+      const limite = Number(sub.character_limit) || 0;
+      const usado = Number(sub.character_count) || 0;
+      disponivel = Math.max(0, limite - usado);
+      tier = String(sub.tier || "free");
+
+      if (disponivel < 500) {
+        return responderJSON({
+          ok: false,
+          erro: "Saldo insuficiente nessa conta (" + disponivel + " caracteres restantes)."
+        });
+      }
+    } else {
+      const dummyBlob = Utilities.newBlob(new Uint8Array(0), "audio/wav", "teste.wav");
+      const respDub = UrlFetchApp.fetch("https://elevenlabs.io", {
+        method: "post",
+        headers: { "xi-api-key": apiKey },
+        payload: {
+          file: dummyBlob,
+          target_lang: "pt"
+        },
+        muteHttpExceptions: true
+      });
+
+      const dubCode = respDub.getResponseCode();
+      const dubText = respDub.getContentText().trim();
+      const dubLower = dubText.toLowerCase();
+
+      if (dubText.startsWith("<")) {
+        disponivel = 10000;
+        tier = "restrita (dublagem)";
+      } else if ((dubCode === 400 || dubCode === 422) && dubLower.indexOf("invalid_api_key") === -1 && dubLower.indexOf("missing_permissions") === -1) {
+        disponivel = 10000;
+        tier = "restrita (dublagem)";
+      } else {
+        const detalhe = extrairDetalheErro(dubText);
+        return responderJSON({
+          ok: false,
+          erro: "ElevenLabs (" + dubCode + "): " + detalhe
+        });
+      }
+    }
+
+    const agoraObj = new Date();
+    const agora = Utilities.formatDate(agoraObj, "America/Sao_Paulo", "dd/MM/yyyy HH:mm");
+    const dataCurta = Utilities.formatDate(agoraObj, "America/Sao_Paulo", "dd/MM");
+    const proxRenovacao = calcularProximaRenovacao(agoraObj);
+
+    abaChaves.appendRow([agora, apelido, apiKey, hash, disponivel, disponivel, tier, "ativa", proxRenovacao]);
+    ss.getSheetByName(NOME_ABA_APOIADORES).appendRow([dataCurta, apelido, disponivel, tier]);
+
+    return responderJSON({
+      ok: true,
+      mensagem: "Chave validada com sucesso! +" + disponivel.toLocaleString("pt-BR") + " créditos adicionados.",
+      creditos: disponivel
+    });
+
+  } catch (err) {
+    return responderJSON({ ok: false, erro: "Erro interno ao processar envio: " + err.message });
+  }
+}
+
 </body>
 </html>
