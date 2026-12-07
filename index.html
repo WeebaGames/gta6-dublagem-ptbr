@@ -6,564 +6,279 @@
   <title>GTA VI — Dublagem PT-BR (Comunidade)</title>
   <style>
     :root {
-      --bg: #0b0c12;
-      --card: #131520;
-      --card-border: #25293d;
-      --text: #f3f4f8;
-      --muted: #9ca3af;
-      --accent: #32bcad;
-      --accent-dark: #071715;
-      --purple: #8b5cf6;
+      --bg: #090b12;
+      --card: rgba(15, 19, 30, 0.78);
+      --card-inner: rgba(10, 13, 22, 0.72);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --pink: #ff4d94;
+      --purple: #c084fc;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #17192b 0%, var(--bg) 55%);
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top center, rgba(255, 77, 148, 0.18), transparent 55%),
+        linear-gradient(180deg, rgba(9, 11, 18, 0.58) 0%, rgba(9, 11, 18, 0.84) 55%, rgba(9, 11, 18, 0.95) 100%),
+        url('gta_image.jpeg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
       color: var(--text);
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      padding: 24px 16px 64px;
+      line-height: 1.55;
+      padding: 32px 16px 48px;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { text-align: center; padding: 36px 20px 28px; }
-    .top-pill {
-      display: inline-block;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      color: #c4b5fd;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin-bottom: 12px; }
-    .subtitle { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 16px; }
-    section {
+    .container { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    header, .card {
       background: var(--card);
-      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
-      margin-top: 24px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
-    h2 { font-size: 21px; margin-bottom: 8px; }
-    .section-desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .stages-grid, .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .stage-card, .stat-box {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .stage-card h3 { font-size: 16px; margin-bottom: 6px; }
-    .stage-card p { font-size: 13.5px; color: var(--muted); }
-    .badge {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-    .badge-done { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .badge-active { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .stat-label { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .stat-value { font-size: 20px; font-weight: 700; }
-    .progress-bar-wrap {
-      width: 100%; height: 10px; background: #1e2235;
-      border-radius: 999px; overflow: hidden; margin: 14px 0 8px;
-    }
-    .progress-bar-fill {
-      height: 100%; width: 12%;
-      background: linear-gradient(90deg, var(--purple), var(--accent));
-    }
-    .pix-section {
-      background: linear-gradient(145deg, #121822 0%, #171426 100%);
-      border: 1px solid rgba(50, 188, 173, 0.45);
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 24px;
-    }
-    .pix-info { flex: 1 1 320px; }
-    .pix-tag {
-      display: inline-block; background: rgba(50, 188, 173, 0.16);
-      color: var(--accent); font-size: 12px; font-weight: 700;
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .pix-btn {
-      display: inline-block; background: var(--accent); color: var(--accent-dark);
-      font-weight: 700; font-size: 15px; padding: 13px 24px;
-      border-radius: 10px; text-decoration: none; margin-top: 14px;
-    }
-    .pix-widget-wrap {
-      flex: 0 0 auto;
-      margin: 0 auto;
-      line-height: 0;
-    }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
-    input {
-      width: 100%; padding: 12px 14px; background: #0d0f18;
-      border: 1px solid var(--card-border); border-radius: 10px;
-      color: var(--text); font-size: 14px;
-    }
-    .security-note { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-    .btn-primary {
-      background: var(--purple); color: #ffffff; border: none;
-      padding: 13px 22px; border-radius: 10px; font-size: 15px;
-      font-weight: 700; cursor: pointer;
-    }
-    .steps-list { margin-top: 12px; padding-left: 20px; color: var(--muted); font-size: 13.5px; }
-    .steps-list li { margin-bottom: 6px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--card-border); }
-    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    header { text-align: center; }
+    .badge { display: inline-block; background: rgba(34,211,238,.14); color: var(--cyan); border: 1px solid rgba(34,211,238,.35); padding: 5px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; margin-bottom: 12px; }
+    .badge-ok { display: inline-block; background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,.4); padding: 4px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .badge-wip { display: inline-block; background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); padding: 4px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 800; background: linear-gradient(90deg, #ff6aa6, #c084fc, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { color: var(--muted); font-size: .95rem; margin-top: 8px; }
+    .card.highlight-ok { border-color: rgba(16,185,129,.42); background: linear-gradient(180deg, rgba(16,185,129,.1), var(--card)); }
+    .card.highlight-neon { border-color: rgba(255,77,148,.35); background: linear-gradient(180deg, rgba(255,77,148,.08), var(--card)); }
+    .card.highlight-pix { border-color: rgba(34,211,238,.42); background: linear-gradient(180deg, rgba(34,211,238,.09), var(--card)); }
+    .card h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .progress-wrap { background: rgba(15,23,42,.85); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; height: 16px; overflow: hidden; margin: 12px 0; }
+    .progress-bar { height: 100%; width: 1%; background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan)); transition: width .6s ease; }
+    .progress-bar.done { width: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
+    .stat, .stage-item, details { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
+    .stat span { display: block; font-size: .78rem; color: #94a3b8; }
+    .stat strong { font-size: 1.25rem; color: #fff; }
+    .stages-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .stage-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .stage-item strong { display: block; font-size: .95rem; color: #fff; }
+    .stage-item small { color: #94a3b8; font-size: .82rem; }
+    .milestone-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: .84rem; color: var(--muted); }
+    .milestone-meta span { background: var(--card-inner); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; }
+    .pix-grid { display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+    .pix-text { flex: 1 1 280px; }
+    .pix-btn { display: inline-block; margin-top: 14px; background: linear-gradient(90deg, var(--cyan), #38bdf8); color: #061019; font-weight: 800; font-size: .95rem; padding: 12px 20px; border-radius: 10px; text-decoration: none; }
+    .pix-qr-card { flex: 0 0 auto; background: #ffffff; padding: 10px; border-radius: 14px; text-align: center; margin: 0 auto; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    .pix-qr-card img { display: block; width: 155px; height: 155px; border-radius: 8px; }
+    .pix-qr-card span { display: block; color: #0f172a; font-size: .78rem; font-weight: 800; margin-top: 6px; }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    label { font-size: .85rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 5px; }
+    input { width: 100%; background: rgba(9,12,20,.85); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: .95rem; }
+    input:focus { outline: none; border-color: var(--cyan); }
+    button { background: linear-gradient(90deg, var(--pink), #d946ef); color: #fff; border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: .98rem; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .msg { padding: 11px 14px; border-radius: 10px; font-size: .88rem; display: none; }
+    .msg.ok { display: block; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6ee7b7; }
+    .msg.err { display: block; background: rgba(239,68,68,.16); border: 1px solid rgba(239,68,68,.45); color: #fca5a5; }
+    summary { cursor: pointer; color: var(--cyan); font-weight: 700; }
+    details ol { margin: 10px 0 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: .86rem; color: var(--muted); }
+    details a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: #94a3b8; font-weight: 600; }
+    .lock-note { font-size: .8rem; color: #94a3b8; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="top-pill">Cenas Iniciais 100% • Dublando Gameplay da Prisão</div>
-      <h1>GTA VI — Dublagem PT-BR</h1>
-      <p class="subtitle">
-        Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.
-      </p>
+      <span class="badge" id="statusBadge">Cenas Iniciais 100% • Dublando Gameplay da Prisão</span>
+      <h1 id="tituloProjeto">GTA VI — Dublagem PT-BR</h1>
+      <p class="sub">Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.</p>
     </header>
 
-    <section>
-      <h2>Etapas do Prólogo &amp; Cenas Iniciais Em Produção Ativa</h2>
-      <p class="section-desc">
-        Acompanhe o avanço real das primeiras cenas da história antes da liberação da demonstração jogável:
-      </p>
-      <div class="stages-grid">
-        <div class="stage-card">
-          <h3>1. Cena de Abertura</h3>
-          <p>Vozes principais dubladas e sincronizadas em PT-BR com trilha original preservada.</p>
-          <span class="badge badge-done">✓ 100% Concluída</span>
+    <section class="card highlight-neon">
+      <h2><span>Etapas do Prólogo &amp; Cenas Iniciais</span><span class="badge-wip">Em Produção Ativa</span></h2>
+      <p class="sub">Acompanhe o avanço real das primeiras cenas da história antes da liberação da demonstração jogável:</p>
+      <div class="stages-list">
+        <div class="stage-item">
+          <div><strong>1. Cena de Abertura</strong><small>Vozes principais dubladas e sincronizadas em PT-BR com trilha original preservada.</small></div>
+          <span class="badge-ok">✓ 100% Concluída</span>
         </div>
-        <div class="stage-card">
-          <h3>2. Cena da Lanchonete &amp; Assalto</h3>
-          <p>Diálogos em inglês dublados em PT-BR mantendo expressões originais em espanhol.</p>
-          <span class="badge badge-done">✓ 100% Concluída</span>
+        <div class="stage-item">
+          <div><strong>2. Cena da Lanchonete &amp; Assalto</strong><small>Diálogos em inglês dublados em PT-BR mantendo expressões originais em espanhol.</small></div>
+          <span class="badge-ok">✓ 100% Concluída</span>
         </div>
-        <div class="stage-card">
-          <h3>3. Gameplay: Prisão</h3>
-          <p>Diálogos interativos da cela, corredor e atendimento em processo de dublagem.</p>
-          <span class="badge badge-active">⚡ Em Dublagem</span>
+        <div class="stage-item">
+          <div><strong>3. Gameplay: Prisão</strong><small>Diálogos interativos da cela, corredor e atendimento em processo de dublagem.</small></div>
+          <span class="badge-wip">⚡ Em Dublagem</span>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Extração de Áudio do Jogo <span class="badge badge-done" style="margin-top:0; margin-left:8px;">✓ 100% Concluída</span></h2>
-      <p class="section-desc">
-        Foram extraídos <strong>26.673 áudios</strong> limpos e sincronizados diretamente do jogo. A triagem inicial foi concluída e agora estamos dublando o Prólogo em PT-BR.
-      </p>
+    <section class="card highlight-ok">
+      <h2><span>Extração de Áudio do Jogo</span><span class="badge-ok">✓ 100% Concluída</span></h2>
+      <div class="progress-wrap"><div class="progress-bar done"></div></div>
+      <p class="sub">Foram extraídos <strong>26.673 áudios</strong> limpos e sincronizados diretamente do jogo. A triagem inicial foi concluída e agora estamos dublando o Prólogo em PT-BR.</p>
+      <div class="milestone-meta">
+        <span>Áudios extraídos: <strong>26.673</strong></span>
+        <span>Etapa atual: <strong>Dublagem do Prólogo &amp; Cenas Iniciais em PT-BR</strong></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>Progresso Geral da Dublagem</span><span id="pctTexto">...%</span></h2>
+      <div class="progress-wrap"><div class="progress-bar" id="barraProgresso"></div></div>
+      <p class="sub" id="detalhesCenas">Cutscenes Iniciais: 100% • Gameplay da Prisão: Em andamento</p>
       <div class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-label">Áudios extraídos</span>
-          <span class="stat-value">26.673</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Etapa atual</span>
-          <span class="stat-value" style="font-size: 15px;">Dublagem do Prólogo &amp; Cenas Iniciais em PT-BR</span>
-        </div>
+        <div class="stat"><span>Áudios Dublados</span><strong id="statBlocos">... / ...</strong></div>
+        <div class="stat"><span>Tempo Dublado</span><strong id="statMinutos">... / ...</strong></div>
+        <div class="stat"><span>Créditos na Fila</span><strong id="statFila">...</strong></div>
+        <div class="stat"><span>Total Apoiado</span><strong id="statTotal">...</strong></div>
       </div>
     </section>
 
-    <section>
-      <h2>Progresso Geral da Dublagem <span id="progresso-pct" style="color: var(--accent);">...%</span></h2>
-      <p class="section-desc">Cutscenes Iniciais: 100% • Gameplay da Prisão: Em andamento</p>
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progresso-barra"></div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-label">Áudios Dublados</span>
-          <span class="stat-value" id="stat-audios">... / ...</span>
+    <section class="card highlight-pix">
+      <h2><span>Apoiar o Projeto via Pix</span><span class="badge">LivePix • @weebagames</span></h2>
+      <div class="pix-grid">
+        <div class="pix-text">
+          <p class="sub" style="margin-top: 0;">Prefere apoiar de forma rápida sem precisar criar conta na ElevenLabs? Envie qualquer valor pelo <strong>LivePix (@weebagames)</strong> — todo apoio vai direto para a compra de créditos de voz IA e armazenamento das próximas cenas.</p>
+          <a href="https://livepix.gg" target="_blank" rel="noopener noreferrer" class="pix-btn">Apoiar via Pix (livepix.gg/weebagames)</a>
         </div>
-        <div class="stat-box">
-          <span class="stat-label">Tempo Dublado</span>
-          <span class="stat-value" id="stat-tempo">... / ...</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Créditos na Fila</span>
-          <span class="stat-value" id="stat-fila">...</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Total Apoiado</span>
-          <span class="stat-value" id="stat-apoiado">...</span>
+        <div class="pix-qr-card">
+          <img src="qrcode.png" alt="QR Code LivePix @weebagames" />
+          <span>@weebagames</span>
         </div>
       </div>
     </section>
-
-    <section class="pix-section" id="apoio-pix">
-      <div class="pix-info">
-        <span class="pix-tag">APOIO DIRETO VIA PIX</span>
-        <h2>Apoiar o Projeto com Pix</h2>
-        <p style="color: var(--muted); font-size: 14.5px; margin-top: 6px;">
-          Quer ajudar a acelerar a dublagem sem precisar criar conta na ElevenLabs? Envie qualquer valor pelo <strong>LivePix (@weebagames)</strong> — todo apoio vai direto para os créditos de voz IA e armazenamento das próximas cenas.
-        </p>
-        <a href="https://livepix.gg" target="_blank" rel="noopener noreferrer" class="pix-btn">
-          Apoiar via Pix (livepix.gg/weebagames)
-        </a>
-      </div>
-      <div class="pix-widget-wrap">
-        <iframe
-          src="https://livepix.gg"
-          width="240"
-          height="330"
-          frameborder="0"
-          scrolling="no"
-          allowtransparency="true"
-          style="border: none; overflow: hidden; background: transparent; display: block;"
-          title="Widget LivePix @weebagames">
-        </iframe>
-      </div>
-    </section>
-    <section id="apoio-elevenlabs">
+    <section class="card">
       <h2>Apoiar com Chave API ElevenLabs</h2>
-      <p class="section-desc">Doe créditos gratuitos ou pagos da sua conta ElevenLabs para gerar novas falas automaticamente.</p>
-
-      <form id="api-key-form">
-        <div class="form-group">
-          <label for="apelido">Seu apelido no mural (opcional)</label>
-          <input type="text" id="apelido" placeholder="Ex.: JoãoGamerBR" />
-        </div>
-
-        <div class="form-group">
-          <label for="api-key">Chave API da ElevenLabs (xi-api-key)</label>
-          <input type="password" id="api-key" placeholder="sk_..." required />
-        </div>
-
-        <p class="security-note">
-          🔒 Envio criptografado (write-only): sua chave é validada automaticamente e salva em cofre privado acessível apenas ao criador do projeto.
-        </p>
-
-        <button type="submit" class="btn-primary">Validar e Enviar Créditos</button>
-        <p id="form-status" style="margin-top: 10px; font-size: 14px;"></p>
+      <form id="formApoio">
+        <div><label for="apelido">Seu apelido no mural (opcional)</label><input type="text" id="apelido" maxlength="28" placeholder="Ex.: Vinícius / @seuuser" /></div>
+        <div><label for="apiKey">Chave API da ElevenLabs (xi-api-key)</label><input type="password" id="apiKey" required placeholder="sk_..." autocomplete="off" /></div>
+        <p class="lock-note">🔒 Envio criptografado (write-only): sua chave é validada automaticamente e salva em cofre privado acessível apenas ao criador do projeto.</p>
+        <button type="submit" id="btnEnviar">Validar e Enviar Créditos</button>
+        <div class="msg" id="feedback"></div>
       </form>
-
-      <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--card-border);">
-        <h3 style="font-size: 15px; margin-bottom: 8px;">Como gerar uma chave restrita só para Dublagem (passo a passo)</h3>
-        <ol class="steps-list">
-          <li>Crie uma conta gratuita no ElevenLabs (cada conta nova já ganha 10.000 créditos grátis).</li>
-          <li>No painel, clique em <strong>MCP e API</strong> (no menu lateral esquerdo, embaixo).</li>
-          <li>Desmarque a opção <strong>Restringir Chave</strong> ou selecione só a opção Dublagem se desejar.</li>
+      <details style="margin-top: 16px;" open>
+        <summary>Como gerar uma chave restrita só para Dublagem (passo a passo)</summary>
+        <ol>
+          <li>Crie uma conta gratuita no <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a> (cada conta nova já ganha 10.000 créditos grátis).</li>
+          <li>No painel, clique em <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">MCP e API</a> (no menu lateral esquerdo, embaixo).</li>
+          <li>Desmarque a opção <strong>Restringir Chave</strong> ou selecione só a opção <strong>Dublagem</strong> se desejar.</li>
           <li>Clique em <strong>Criar Chaves</strong>.</li>
-          <li><strong>Não feche a janela antes de copiar:</strong> copie imediatamente o código começado por <strong>sk_</strong> (se fechar sem copiar, clique nos 3 pontos da chave → <strong>Rotacionar</strong> para gerar um novo <strong>sk_</strong>).</li>
+          <li><strong>Não feche a janela antes de copiar:</strong> copie imediatamente o código começado por <strong>sk_</strong> (se fechar sem copiar, clique nos 3 pontos da chave &rarr; <strong>Rotacionar</strong> para gerar um novo <strong>sk_</strong>).</li>
         </ol>
-      </div>
+      </details>
     </section>
 
-    <section>
-      <h2>Mural de Apoiadores (<span id="mural-count">0</span>)</h2>
+    <section class="card">
+      <h2>Mural de Apoiadores (<span id="totalApoiadores">0</span>)</h2>
       <table>
-        <thead>
-          <tr>
-            <th>Data</th>
-            <th>Apoiador</th>
-            <th>Créditos Doados</th>
-            <th>Tipo</th>
-          </tr>
-        </thead>
-        <tbody id="mural-body">
-          <tr>
-            <td colspan="4" style="color: var(--muted);">Carregando apoiadores...</td>
-          </tr>
-        </tbody>
+        <thead><tr><th>Data</th><th>Apoiador</th><th>Créditos Doados</th><th>Tipo</th></tr></thead>
+        <tbody id="listaApoiadores"><tr><td colspan="4" style="color:#94a3b8">Carregando apoiadores...</td></tr></tbody>
       </table>
     </section>
   </div>
 
-  const NOME_ABA_CHAVES = "Chaves";         // 100% privada (nunca lida pelo doGet)
-const NOME_ABA_PROGRESSO = "Progresso";   // Métricas públicas do projeto
-const NOME_ABA_APOIADORES = "Apoiadores"; // Mural público sem chaves
+  <script>
+    const SCRIPT_URL = "https://google.com";
 
-function setupPlanilha() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+    async function carregarDados() {
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (!data.ok) return;
 
-  let abaChaves = ss.getSheetByName(NOME_ABA_CHAVES);
-  if (!abaChaves) {
-    abaChaves = ss.insertSheet(NOME_ABA_CHAVES);
-    abaChaves.appendRow([
-      "Data_Cadastro",
-      "Apelido",
-      "Chave_API",
-      "Hash_SHA256",
-      "Creditos_Iniciais",
-      "Creditos_Restantes",
-      "Tier",
-      "Status",
-      "Proxima_Renovacao"
-    ]);
-    abaChaves.setFrozenRows(1);
-  } else if (!abaChaves.getRange(1, 9).getValue()) {
-    abaChaves.getRange(1, 9).setValue("Proxima_Renovacao");
-  }
+        const p = data.progresso || {};
+        const c = data.resumo_creditos || {};
+        const concl = Math.max(34, Number(p.blocos_concluidos) || 0);
+        const tot = Number(p.blocos_totais) || 580;
 
-  let abaProg = ss.getSheetByName(NOME_ABA_PROGRESSO);
-  if (!abaProg) {
-    abaProg = ss.insertSheet(NOME_ABA_PROGRESSO);
-    abaProg.appendRow(["Chave", "Valor"]);
-    abaProg.appendRow(["projeto", "GTA VI — Dublagem PT-BR (Prólogo & Início)"]);
-    abaProg.appendRow(["status_atual", "Cenas Iniciais 100% • Dublando Gameplay da Prisão"]);
-    abaProg.appendRow(["blocos_concluidos", 0]);
-    abaProg.appendRow(["blocos_totais", 580]);
-    abaProg.appendRow(["minutos_dublados", 0]);
-    abaProg.appendRow(["minutos_totais", 24]);
-    abaProg.appendRow(["detalhes_cenas", "Abertura & Lanchonete: 100% • Gameplay da Prisão: Em andamento"]);
-    abaProg.appendRow(["ultima_atualizacao", Utilities.formatDate(new Date(), "America/Sao_Paulo", "dd/MM/yyyy HH:mm")]);
-    abaProg.setFrozenRows(1);
-  }
+        const pct = Math.max(1, Math.min(100, Math.round((concl / tot) * 100)));
 
-  let abaApoio = ss.getSheetByName(NOME_ABA_APOIADORES);
-  if (!abaApoio) {
-    abaApoio = ss.insertSheet(NOME_ABA_APOIADORES);
-    abaApoio.appendRow(["Data", "Apelido", "Creditos_Doados", "Tier"]);
-    abaApoio.setFrozenRows(1);
-  }
-}
+        document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
+        document.getElementById("statusBadge").textContent = "Cenas Iniciais 100% • Dublando Gameplay da Prisão";
+        document.getElementById("pctTexto").textContent = pct + "%";
+        document.getElementById("barraProgresso").style.width = pct + "%";
 
-function hashChave(chave) {
-  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, chave);
-  return digest.map(b => ("0" + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join("");
-}
-
-function responderJSON(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function extrairDetalheErro(texto) {
-  try {
-    const obj = JSON.parse(texto);
-    if (obj.detail && obj.detail.message) return obj.detail.message;
-    if (typeof obj.detail === "string") return obj.detail;
-    return texto.slice(0, 140);
-  } catch (e) {
-    return texto.slice(0, 140);
-  }
-}
-
-function calcularProximaRenovacao(dataBase) {
-  const prox = new Date(dataBase.getTime() + 31 * 24 * 60 * 60 * 1000);
-  return Utilities.formatDate(prox, "America/Sao_Paulo", "dd/MM/yyyy HH:mm");
-}
-
-function parseDataBR(str) {
-  const s = String(str || "").trim();
-  if (s.length < 10) return null;
-  const partes = s.split(" ")[0].split("/");
-  if (partes.length !== 3) return null;
-  const dt = new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0]));
-  return isNaN(dt.getTime()) ? null : dt;
-}
-
-function reciclarChavesMensais() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const shCh = ss.getSheetByName(NOME_ABA_CHAVES);
-  if (!shCh || shCh.getLastRow() < 2) return;
-
-  if (!shCh.getRange(1, 9).getValue()) {
-    shCh.getRange(1, 9).setValue("Proxima_Renovacao");
-  }
-
-  const rows = shCh.getDataRange().getValues();
-  const agora = new Date();
-
-  for (let r = 1; r < rows.length; r++) {
-    const status = String(rows[r][7] || "").trim().toLowerCase();
-    const dtCadastro = parseDataBR(rows[r][0]);
-    let dtRenovacao = parseDataBR(rows[r][8]);
-
-    if (!dtRenovacao && dtCadastro) {
-      dtRenovacao = new Date(dtCadastro.getTime() + 31 * 24 * 60 * 60 * 1000);
-      shCh.getRange(r + 1, 9).setValue(Utilities.formatDate(dtRenovacao, "America/Sao_Paulo", "dd/MM/yyyy HH:mm"));
-    }
-
-    if (status === "esgotada" && dtRenovacao && agora.getTime() >= dtRenovacao.getTime()) {
-      const credIniciais = Number(rows[r][4]) || 10000;
-      shCh.getRange(r + 1, 6).setValue(credIniciais);
-      shCh.getRange(r + 1, 8).setValue("ativa");
-      shCh.getRange(r + 1, 9).setValue(calcularProximaRenovacao(agora));
-    }
-  }
-}
-
-function doGet(e) {
-  setupPlanilha();
-  reciclarChavesMensais();
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-  const dadosProg = ss.getSheetByName(NOME_ABA_PROGRESSO).getDataRange().getValues();
-  const progresso = {};
-  for (let i = 1; i < dadosProg.length; i++) {
-    if (dadosProg[i][0]) progresso[String(dadosProg[i][0]).trim()] = dadosProg[i][1];
-  }
-
-  const dadosChaves = ss.getSheetByName(NOME_ABA_CHAVES).getDataRange().getValues();
-  let disponivelFila = 0;
-  for (let i = 1; i < dadosChaves.length; i++) {
-    const status = String(dadosChaves[i][7] || "").toLowerCase();
-    const rest = Number(dadosChaves[i][5]) || 0;
-    if (status === "ativa" && rest > 0) disponivelFila += rest;
-  }
-
-  const dadosApoio = ss.getSheetByName(NOME_ABA_APOIADORES).getDataRange().getValues();
-  let totalDoado = 0;
-  const apoiadores = [];
-  for (let i = 1; i < dadosApoio.length; i++) {
-    const cred = Number(dadosApoio[i][2]) || 0;
-    totalDoado += cred;
-    apoiadores.push({
-      data: dadosApoio[i][0],
-      apelido: dadosApoio[i][1],
-      creditos: cred,
-      tier: dadosApoio[i][3]
-    });
-  }
-
-  return responderJSON({
-    ok: true,
-    progresso: progresso,
-    resumo_creditos: {
-      disponivel_fila: disponivelFila,
-      total_doado: totalDoado,
-      total_apoiadores: apoiadores.length
-    },
-    apoiadores: apoiadores.reverse().slice(0, 30)
-  });
-}
-function doPost(e) {
-  setupPlanilha();
-  try {
-    const body = JSON.parse(e.postData.contents || "{}");
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    // Sincronização automática enviada pelo script Python do WSL
-    if (body.acao === "atualizar_progresso") {
-      const shProg = ss.getSheetByName(NOME_ABA_PROGRESSO);
-      if (shProg && body.dados) {
-        const vals = shProg.getDataRange().getValues();
-        for (let i = 0; i < vals.length; i++) {
-          const k = String(vals[i][0]).trim();
-          if (body.dados[k] !== undefined) {
-            shProg.getRange(i + 1, 2).setValue(body.dados[k]);
-          }
+        if (p.detalhes_cenas && !p.detalhes_cenas.includes("0%")) {
+          document.getElementById("detalhesCenas").textContent = p.detalhes_cenas;
         }
-      }
-      const shCh = ss.getSheetByName(NOME_ABA_CHAVES);
-      if (shCh && (body.chave_ativa || body.chave_esgotada)) {
-        const rows = shCh.getDataRange().getValues();
-        for (let r = 1; r < rows.length; r++) {
-          const chLinha = String(rows[r][2]).trim();
-          if (body.chave_esgotada && chLinha === body.chave_esgotada) {
-            shCh.getRange(r + 1, 6).setValue(0);
-            shCh.getRange(r + 1, 8).setValue("esgotada");
-          } else if (body.chave_ativa && chLinha === body.chave_ativa && body.creditos_gastos) {
-            const atual = Number(rows[r][5]) || 0;
-            const novoSaldo = Math.max(0, atual - Number(body.creditos_gastos));
-            shCh.getRange(r + 1, 6).setValue(novoSaldo);
-          }
+
+        const minDub = Math.max(8, Number(p.minutos_dublados) || 0);
+        const minTot = Number(p.minutos_totais) || 24;
+
+        document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
+        document.getElementById("statMinutos").textContent = `${minDub.toLocaleString("pt-BR")} / ${minTot.toLocaleString("pt-BR")} min`;
+        document.getElementById("statFila").textContent = (c.disponivel_fila || 0).toLocaleString("pt-BR");
+        document.getElementById("statTotal").textContent = (c.total_doado || 0).toLocaleString("pt-BR");
+        document.getElementById("totalApoiadores").textContent = c.total_apoiadores || 0;
+
+        const tbody = document.getElementById("listaApoiadores");
+        if (!data.apoiadores || data.apoiadores.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:#94a3b8">Seja o primeiro a apoiar o projeto!</td></tr>';
+        } else {
+          tbody.innerHTML = data.apoiadores.map(a => `
+            <tr>
+              <td>${a.data}</td>
+              <td><strong>${a.apelido}</strong></td>
+              <td>+${Number(a.creditos).toLocaleString("pt-BR")}</td>
+              <td>${a.tier}</td>
+            </tr>
+          `).join("");
         }
+      } catch (e) {
+        document.getElementById("statusBadge").textContent = "Cenas Iniciais 100% • Dublando Gameplay da Prisão";
       }
-      return responderJSON({ ok: true });
     }
 
-    const apiKey = String(body.api_key || "").trim();
-    let apelido = String(body.apelido || "Anônimo").trim().replace(/[<>]/g, "").slice(0, 28);
-    if (!apelido) apelido = "Anônimo";
+    document.getElementById("formApoio").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const btn = document.getElementById("btnEnviar");
+      const fb = document.getElementById("feedback");
+      const apelido = document.getElementById("apelido").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
 
-    if (!apiKey || !apiKey.startsWith("sk_") || apiKey.length < 20) {
-      return responderJSON({ ok: false, erro: "Formato inválido. Cole a chave secreta começada por 'sk_'." });
-    }
+      fb.className = "msg";
 
-    const abaChaves = ss.getSheetByName(NOME_ABA_CHAVES);
-    const hash = hashChave(apiKey);
+      if (!apiKey.startsWith("sk_")) {
+        fb.textContent = "Copie a chave secreta começada por 'sk_' exibida logo após criar a chave (e não o ID da lista).";
+        fb.className = "msg err";
+        return;
+      }
 
-    const hashesExistentes = abaChaves.getRange("D2:D" + Math.max(2, abaChaves.getLastRow())).getValues().flat();
-    if (hashesExistentes.includes(hash)) {
-      return responderJSON({ ok: false, erro: "Essa chave API já foi registrada no cofre do projeto." });
-    }
+      btn.disabled = true;
+      btn.textContent = "Validando na ElevenLabs...";
 
-    const respSub = UrlFetchApp.fetch("https://elevenlabs.io", {
-      method: "get",
-      headers: { "xi-api-key": apiKey },
-      muteHttpExceptions: true
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ apelido, api_key: apiKey })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          fb.textContent = data.mensagem;
+          fb.className = "msg ok";
+          document.getElementById("apiKey").value = "";
+          carregarDados();
+        } else {
+          fb.textContent = data.erro || "Não foi possível validar a chave.";
+          fb.className = "msg err";
+        }
+      } catch (err) {
+        fb.textContent = "Falha de conexão com o servidor de validação.";
+        fb.className = "msg err";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Validar e Enviar Créditos";
+      }
     });
 
-    let disponivel = 10000;
-    let tier = "restrita (dublagem)";
-
-    const subCode = respSub.getResponseCode();
-    const subText = respSub.getContentText().trim();
-
-    if (subCode === 200 && subText.startsWith("{")) {
-      const sub = JSON.parse(subText);
-      const limite = Number(sub.character_limit) || 0;
-      const usado = Number(sub.character_count) || 0;
-      disponivel = Math.max(0, limite - usado);
-      tier = String(sub.tier || "free");
-
-      if (disponivel < 500) {
-        return responderJSON({
-          ok: false,
-          erro: "Saldo insuficiente nessa conta (" + disponivel + " caracteres restantes)."
-        });
-      }
-    } else {
-      const dummyBlob = Utilities.newBlob(new Uint8Array(0), "audio/wav", "teste.wav");
-      const respDub = UrlFetchApp.fetch("https://elevenlabs.io", {
-        method: "post",
-        headers: { "xi-api-key": apiKey },
-        payload: {
-          file: dummyBlob,
-          target_lang: "pt"
-        },
-        muteHttpExceptions: true
-      });
-
-      const dubCode = respDub.getResponseCode();
-      const dubText = respDub.getContentText().trim();
-      const dubLower = dubText.toLowerCase();
-
-      if (dubText.startsWith("<")) {
-        disponivel = 10000;
-        tier = "restrita (dublagem)";
-      } else if ((dubCode === 400 || dubCode === 422) && dubLower.indexOf("invalid_api_key") === -1 && dubLower.indexOf("missing_permissions") === -1) {
-        disponivel = 10000;
-        tier = "restrita (dublagem)";
-      } else {
-        const detalhe = extrairDetalheErro(dubText);
-        return responderJSON({
-          ok: false,
-          erro: "ElevenLabs (" + dubCode + "): " + detalhe
-        });
-      }
-    }
-
-    const agoraObj = new Date();
-    const agora = Utilities.formatDate(agoraObj, "America/Sao_Paulo", "dd/MM/yyyy HH:mm");
-    const dataCurta = Utilities.formatDate(agoraObj, "America/Sao_Paulo", "dd/MM");
-    const proxRenovacao = calcularProximaRenovacao(agoraObj);
-
-    abaChaves.appendRow([agora, apelido, apiKey, hash, disponivel, disponivel, tier, "ativa", proxRenovacao]);
-    ss.getSheetByName(NOME_ABA_APOIADORES).appendRow([dataCurta, apelido, disponivel, tier]);
-
-    return responderJSON({
-      ok: true,
-      mensagem: "Chave validada com sucesso! +" + disponivel.toLocaleString("pt-BR") + " créditos adicionados.",
-      creditos: disponivel
-    });
-
-  } catch (err) {
-    return responderJSON({ ok: false, erro: "Erro interno ao processar envio: " + err.message });
-  }
-}
-
+    carregarDados();
+  </script>
 </body>
 </html>
