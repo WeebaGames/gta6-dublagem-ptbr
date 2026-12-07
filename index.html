@@ -211,6 +211,7 @@
         const minDub = Math.max(8, Number(p.minutos_dublados) || 0);
         const minTot = Number(p.minutos_totais) || 24;
 
+
         document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
         document.getElementById("statMinutos").textContent = `${minDub.toLocaleString("pt-BR")} / ${minTot.toLocaleString("pt-BR")} min`;
         document.getElementById("statFila").textContent = (c.disponivel_fila || 0).toLocaleString("pt-BR");
