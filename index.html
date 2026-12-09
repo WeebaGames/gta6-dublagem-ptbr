@@ -172,22 +172,24 @@
           <li><strong>Não feche a janela antes de copiar:</strong> copie imediatamente o código começado por <strong>sk_</strong> (se fechar sem copiar, clique nos 3 pontos da chave &rarr; <strong>Rotacionar</strong> para gerar um novo <strong>sk_</strong>).</li>
         </ol>
       </details>
-    </section>
-    <!-- PRÉVIA EM VÍDEO - YOUTUBE -->
+    <!-- PLAYER LEVE SEM BLOQUEIO DE CONEXÃO -->
 <section style="max-width: 860px; margin: 32px auto; padding: 0 16px;">
   <h2 style="text-align: center; margin-bottom: 16px; font-size: 1.4rem;">
     🎬 Prévia Real Rodando no Jogo (Abertura + Lanchonete em PT-BR)
   </h2>
-  <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);">
-    <iframe
-      src="https://youtube.com"
-      title="COMO FICARIA GTA 6 DUBLADO EM PT-BR? (Dublagem real rodando dentro do jogo)"
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
+  <div id="yt-player-box" onclick="this.innerHTML='<iframe src=\'https://youtube.com\' style=\'position:absolute;top:0;left:0;width:100%;height:100%;border:0;\' allow=\'autoplay; encrypted-media; picture-in-picture\' allowfullscreen></iframe>'"
+       style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); cursor: pointer; background: #000;">
+    <img src="https://youtube.com"
+         alt="COMO FICARIA GTA 6 DUBLADO EM PT-BR?"
+         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25);">
+      <div style="width: 72px; height: 50px; background: #ff0000; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.6);">
+        <span style="color: #fff; font-size: 24px; margin-left: 4px;">▶</span>
+      </div>
+    </div>
   </div>
 </section>
+
 
     <section class="card">
       <h2>Mural de Apoiadores (<span id="totalApoiadores">0</span>)</h2>
