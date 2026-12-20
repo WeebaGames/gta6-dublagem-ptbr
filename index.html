@@ -207,6 +207,55 @@
         </iframe>
       </div>
     </section>
+        <section class="card highlight-neon">
+      <h2><span>Amostras de Voz: Original vs. Dublado</span><span class="badge">Clonagem Neural PT-BR</span></h2>
+      <p class="sub" style="margin-bottom: 14px;">Ouça o áudio original em inglês e compare com a dublagem em português preservando emoção, gritos e respiração:</p>
+
+      <div class="stages-list">
+        <!-- Amostra 1 -->
+        <div class="stage-item" style="flex-direction: column; align-items: stretch; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <strong>Amostra 01 — Cena da Prisão (Pânico / Falta de Ar)</strong>
+              <small>EN: "Shit... shit! Can't fuckin' breathe!" → PT: "Merda! Merda! Não consigo respirar."</small>
+            </div>
+            <button type="button" onclick="compararAmostra('amostra1')" style="padding: 8px 14px; font-size: .84rem;">▶ Comparar (EN → PT)</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
+            <div>
+              <span style="font-size: .76rem; color: #94a3b8; display: block; margin-bottom: 4px;">🇺🇸 Original (Inglês)</span>
+              <audio id="amostra1_en" controls preload="none" src="samples_site/int_proloau_abdu_01_en.mp3" style="width: 100%; height: 36px;"></audio>
+            </div>
+            <div>
+              <span style="font-size: .76rem; color: var(--cyan); font-weight: 700; display: block; margin-bottom: 4px;">🇧🇷 Dublado (PT-BR)</span>
+              <audio id="amostra1_pt" controls preload="none" src="samples_site/int_proloau_abdu_01_pt.mp3" style="width: 100%; height: 36px;"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amostra 2 -->
+        <div class="stage-item" style="flex-direction: column; align-items: stretch; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <strong>Amostra 02 — Cena da Prisão (Reação / Grito)</strong>
+              <small>EN: "My eyes! Aah, my fucking eyes!" → PT: "Meus olhos! Ai, meus olhos!"</small>
+            </div>
+            <button type="button" onclick="compararAmostra('amostra2')" style="padding: 8px 14px; font-size: .84rem;">▶ Comparar (EN → PT)</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
+            <div>
+              <span style="font-size: .76rem; color: #94a3b8; display: block; margin-bottom: 4px;">🇺🇸 Original (Inglês)</span>
+              <audio id="amostra2_en" controls preload="none" src="samples_site/int_proloau_abaj_01_en.mp3" style="width: 100%; height: 36px;"></audio>
+            </div>
+            <div>
+              <span style="font-size: .76rem; color: var(--cyan); font-weight: 700; display: block; margin-bottom: 4px;">🇧🇷 Dublado (PT-BR)</span>
+              <audio id="amostra2_pt" controls preload="none" src="samples_site/int_proloau_abaj_01_pt.mp3" style="width: 100%; height: 36px;"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Mural de Apoiadores (<span id="totalApoiadores">0</span>)</h2>
       <table>
