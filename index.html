@@ -55,7 +55,7 @@
     .card.highlight-pix { border-color: rgba(34,211,238,.42); background: linear-gradient(180deg, rgba(34,211,238,.09), var(--card)); }
     .card h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .progress-wrap { background: rgba(15,23,42,.85); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; height: 16px; overflow: hidden; margin: 12px 0; }
-    .progress-bar { height: 100%; width: 59%; background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan)); transition: width .6s ease; }
+    .progress-bar { height: 100%; width: 2%; background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan)); transition: width .6s ease; }
     .progress-bar.done { width: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
     .stat, .stage-item, details { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
@@ -93,19 +93,32 @@
 </head>
 <body>
   <div class="container">
-        <header>
+    <header>
       <span class="badge" id="statusBadge">Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar</span>
       <h1 id="tituloProjeto">GTA VI — Dublagem PT-BR</h1>
       <p class="sub">Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.</p>
     </header>
-
     <section class="card highlight-ok">
-      <h2><span>Prólogo &amp; Cenas Iniciais</span><span class="badge-ok">✓ 100% Concluído</span></h2>
+      <h2><span>Progresso — Prólogo &amp; Prisão</span><span class="badge-ok">✓ 100%</span></h2>
       <div class="progress-wrap"><div class="progress-bar done"></div></div>
-      <p class="sub">Abertura, Lanchonete/Assalto e todos os <strong>614 diálogos da Prisão</strong> foram 100% dublados e sincronizados em PT-BR.</p>
-      <div class="milestone-meta">
-        <span>Áudios do Prólogo: <strong>614 / 614 (100%)</strong></span>
-        <span>Tempo dublado: <strong>21:45 / 21:45 min</strong></span>
+      <p class="sub">Abertura, Lanchonete/Assalto e todos os 614 diálogos da Prisão concluídos e injetados em PT-BR.</p>
+      <div class="stats-grid">
+        <div class="stat"><span>Áudios do Prólogo</span><strong>614 / 614</strong></div>
+        <div class="stat"><span>Tempo do Prólogo</span><strong>21:45 / 21:45 min</strong></div>
+        <div class="stat"><span>Status</span><strong style="color:#6ee7b7;">Concluído</strong></div>
+        <div class="stat"><span>Motor IA</span><strong>ElevenLabs v2.5</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>Progresso — Cap. 1: Tá Nervoso? Vai Pescar</span><span id="pctTexto">0%</span></h2>
+      <div class="progress-wrap"><div class="progress-bar" id="barraProgresso" style="width: 2%;"></div></div>
+      <p class="sub" id="detalhesCenas">Cutscene de Introdução (280 áudios) + Missão do Barco com Jason e Cal (151 áudios)</p>
+      <div class="stats-grid">
+        <div class="stat"><span>Áudios do Cap. 1</span><strong id="statBlocos">0 / 431</strong></div>
+        <div class="stat"><span>Tempo do Cap. 1</span><strong id="statMinutos">00:00 / 21:40 min</strong></div>
+        <div class="stat"><span>Créditos na Fila</span><strong id="statFila">...</strong></div>
+        <div class="stat"><span>Total Apoiado</span><strong id="statTotal">...</strong></div>
       </div>
     </section>
 
@@ -142,18 +155,6 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2><span>Progresso — Cap. 1: Tá Nervoso? Vai Pescar</span><span id="pctTexto">0%</span></h2>
-      <div class="progress-wrap"><div class="progress-bar" id="barraProgresso" style="width: 2%;"></div></div>
-      <p class="sub" id="detalhesCenas">Prólogo: 100% Concluído (614/614) • Capítulo 1 (Cutscene Intro + Missão do Barco): Iniciando dublagem</p>
-      <div class="stats-grid">
-        <div class="stat"><span>Áudios do Cap. 1</span><strong id="statBlocos">0 / 431</strong></div>
-        <div class="stat"><span>Tempo do Cap. 1</span><strong id="statMinutos">00:00 / 21:40 min</strong></div>
-        <div class="stat"><span>Créditos na Fila</span><strong id="statFila">...</strong></div>
-        <div class="stat"><span>Total Apoiado</span><strong id="statTotal">...</strong></div>
-      </div>
-    </section>
-
     <section class="card highlight-pix">
       <h2><span>Apoiar o Projeto via Pix</span><span class="badge">LivePix • @weebagames</span></h2>
       <div class="pix-grid">
@@ -186,7 +187,6 @@
         </ol>
       </details>
     </section>
-
     <section style="width: 100%; max-width: 860px; margin: 12px auto;">
       <h2 style="text-align: center; margin-bottom: 16px; font-size: 1.4rem;">🎬 TUTORIAL</h2>
       <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);">
@@ -200,6 +200,7 @@
         <iframe src="https://www.youtube.com/embed/NLDmS8IDMBU?si=2HmZ0AAxOPV0eZjA" title="YouTube video player" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </section>
+
     <section class="card highlight-neon">
       <h2><span>Amostras de Voz: Original vs. Dublado</span><span class="badge">Clonagem Neural PT-BR</span></h2>
       <p class="sub" style="margin-bottom: 14px;">Ouça o áudio original em inglês e compare com a dublagem em português preservando emoção, gritos e respiração:</p>
@@ -339,18 +340,19 @@
 
         const p = data.progresso || {};
         const c = data.resumo_creditos || {};
-        const concl = Math.max(614, Number(p.blocos_concluidos) || 614);
-        const tot = Math.max(1045, Number(p.blocos_totais) || 1045);
+        const isCap1 = Number(p.blocos_totais) === 431;
+        const concl = isCap1 ? (Number(p.blocos_concluidos) || 0) : 0;
+        const tot = 431;
 
-        const pct = Math.max(1, Math.min(99, Math.round((concl / tot) * 100)));
+        const pct = Math.round((concl / tot) * 100);
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Capítulo 1 (Jason & Cal)";
+        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar";
         document.getElementById("pctTexto").textContent = pct + "%";
-        document.getElementById("barraProgresso").style.width = pct + "%";
+        document.getElementById("barraProgresso").style.width = Math.max(2, pct) + "%";
 
-        const minDub = String(p.minutos_dublados || "21:45").replace(/^'/, "");
-        const minTot = (Number(p.blocos_totais) > 614) ? String(p.minutos_totais || "36:30").replace(/^'/, "") : "36:30";
+        const minDub = isCap1 ? String(p.minutos_dublados || "00:00").replace(/^'/, "") : "00:00";
+        const minTot = isCap1 ? String(p.minutos_totais || "21:40").replace(/^'/, "") : "21:40";
 
         document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
         document.getElementById("statMinutos").textContent = `${minDub} / ${minTot} min`;
@@ -372,7 +374,7 @@
           `).join("");
         }
       } catch (e) {
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Capítulo 1 (Jason & Cal)";
+        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar";
       }
     }
 
