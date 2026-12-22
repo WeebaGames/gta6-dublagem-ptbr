@@ -94,7 +94,7 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge" id="statusBadge">Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar</span>
+      <span class="badge" id="statusBadge">Prólogo 100% Concluído • Dublando Cap. 1: Perseguição de Barco</span>
       <h1 id="tituloProjeto">GTA VI — Dublagem PT-BR</h1>
       <p class="sub">Dublagem neural preservando atuação, respiração, expressões latinas e trilha sonora original do PS5.</p>
     </header>
@@ -105,7 +105,7 @@
       <p class="sub">Foram extraídos <strong>26.673 áudios</strong> limpos e sincronizados diretamente do jogo. Com o Prólogo 100% concluído, agora precisamos de créditos para dublar o <strong>Capítulo 1</strong>!</p>
       <div class="milestone-meta">
         <span>Áudios extraídos: <strong>26.673</strong></span>
-        <span>Etapa atual: <strong>Capítulo 1 — Tá Nervoso? Vai Pescar</strong></span>
+        <span>Etapa atual: <strong>Capítulo 1 — Perseguição de Barco</strong></span>
       </div>
     </section>
     
@@ -130,19 +130,23 @@
           <span class="badge-wip">🎚️ Em Andamento • Mixagem &amp; Masterização</span>
         </div>
         <div class="stage-item">
-          <div><strong>5. Capítulo 1: Tá Nervoso? Vai Pescar</strong><small>Cutscene de introdução e missão inicial do Jason e Cal no barco em processo de dublagem.</small></div>
+          <div><strong>5. Capítulo 1: Tá Nervoso? Vai Pescar</strong><small>Cutscene de introdução e missão inicial de pesca com Jason e Cal concluídas em PT-BR.</small></div>
+          <span class="badge-ok">✓ 100% Concluída</span>
+        </div>
+        <div class="stage-item">
+          <div><strong>6. Capítulo 1: Perseguição de Barco</strong><small>Missão no barco com Jason, Cal e Donnie em processo de dublagem.</small></div>
           <span class="badge-wip">⚡ Em Dublagem</span>
         </div>
       </div>
     </section>
 
      <section class="card">
-      <h2><span>Progresso — Cap. 1: Tá Nervoso? Vai Pescar</span><span id="pctTexto">0%</span></h2>
+      <h2><span>Progresso — Cap. 1: Perseguição de Barco</span><span id="pctTexto">0%</span></h2>
       <div class="progress-wrap"><div class="progress-bar" id="barraProgresso" style="width: 2%;"></div></div>
-      <p class="sub" id="detalhesCenas">Cutscene de Introdução (280 áudios) + Missão do Barco com Jason e Cal (151 áudios)</p>
+      <p class="sub" id="detalhesCenas">Missão Perseguição de Barco (825 falas)</p>
       <div class="stats-grid">
-        <div class="stat"><span>Áudios do Cap. 1</span><strong id="statBlocos">0 / 431</strong></div>
-        <div class="stat"><span>Tempo do Cap. 1</span><strong id="statMinutos">00:00 / 21:40 min</strong></div>
+        <div class="stat"><span>Áudios do Cap. 1</span><strong id="statBlocos">0 / 825</strong></div>
+        <div class="stat"><span>Tempo do Cap. 1</span><strong id="statMinutos">00:00 / 40:10 min</strong></div>
         <div class="stat"><span>Créditos na Fila</span><strong id="statFila">...</strong></div>
         <div class="stat"><span>Total Apoiado</span><strong id="statTotal">...</strong></div>
       </div>
@@ -340,7 +344,7 @@
         const pct = Math.round((concl / tot) * 100);
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar";
+        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Perseguição de Barco";
         document.getElementById("pctTexto").textContent = pct + "%";
         document.getElementById("barraProgresso").style.width = Math.max(2, pct) + "%";
 
@@ -367,7 +371,7 @@
           `).join("");
         }
       } catch (e) {
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Tá Nervoso? Vai Pescar";
+        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Perseguição de Barco";
       }
     }
 
