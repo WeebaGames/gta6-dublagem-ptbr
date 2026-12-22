@@ -105,7 +105,7 @@
       <p class="sub">Foram extraídos <strong>26.673 áudios</strong> limpos e sincronizados diretamente do jogo. Com o Prólogo 100% concluído, agora precisamos de créditos para dublar o <strong>Capítulo 1</strong>!</p>
       <div class="milestone-meta">
         <span>Áudios extraídos: <strong>26.673</strong></span>
-        <span>Etapa atual: <strong>Capítulo 1 — Perseguição de Barco</strong></span>
+        <span>Etapa atual: <strong id="etapaAtual">Carregando...</strong></span>
       </div>
     </section>
     
@@ -141,7 +141,7 @@
     </section>
 
      <section class="card">
-      <h2><span>Progresso — Cap. 1: Perseguição de Barco</span><span id="pctTexto">0%</span></h2>
+      <h2><span id="tituloProgresso">Progresso da Missão Atual</span><span id="pctTexto">0%</span></h2>
       <div class="progress-wrap"><div class="progress-bar" id="barraProgresso" style="width: 2%;"></div></div>
       <p class="sub" id="detalhesCenas">Missão Perseguição de Barco (825 falas)</p>
       <div class="stats-grid">
@@ -337,19 +337,28 @@
 
         const p = data.progresso || {};
         const c = data.resumo_creditos || {};
-        const isCap1 = Number(p.blocos_totais) === 431;
-        const concl = isCap1 ? (Number(p.blocos_concluidos) || 0) : 0;
-        const tot = 431;
-
-        const pct = Math.round((concl / tot) * 100);
+        const concl = Number(p.blocos_concluidos) || 0;
+        const tot = Number(p.blocos_totais) || 0;
+        const pct = tot > 0 ? Math.round((concl / tot) * 100) : 0;
 
         document.getElementById("tituloProjeto").textContent = p.projeto || "GTA VI — Dublagem PT-BR";
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Perseguição de Barco";
+        if (p.status_atual) {
+          document.getElementById("statusBadge").textContent = p.status_atual;
+          const partes = String(p.status_atual).split("Dublando ");
+          const missaoAtual = partes.length > 1 ? partes[1].trim() : p.status_atual;
+          const elEtapa = document.getElementById("etapaAtual");
+          const elTitProg = document.getElementById("tituloProgresso");
+          if (elEtapa) elEtapa.textContent = missaoAtual;
+          if (elTitProg) elTitProg.textContent = "Progresso — " + missaoAtual;
+        }
+        if (p.detalhes_cenas) {
+          document.getElementById("detalhesCenas").textContent = p.detalhes_cenas;
+        }
         document.getElementById("pctTexto").textContent = pct + "%";
         document.getElementById("barraProgresso").style.width = Math.max(2, pct) + "%";
 
-        const minDub = isCap1 ? String(p.minutos_dublados || "00:00").replace(/^'/, "") : "00:00";
-        const minTot = isCap1 ? String(p.minutos_totais || "21:40").replace(/^'/, "") : "21:40";
+        const minDub = String(p.minutos_dublados || "00:00").replace(/^'/, "");
+        const minTot = String(p.minutos_totais || "00:00").replace(/^'/, "");
 
         document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
         document.getElementById("statMinutos").textContent = `${minDub} / ${minTot} min`;
