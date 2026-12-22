@@ -360,8 +360,8 @@
         const minDub = String(p.minutos_dublados || "00:00").replace(/^'/, "");
         const minTot = String(p.minutos_totais || "00:00").replace(/^'/, "");
 
-        document.getElementById("statBlocos").textContent = `${concl.toLocaleString("pt-BR")} / ${tot.toLocaleString("pt-BR")}`;
-        document.getElementById("statMinutos").textContent = `${minDub} / ${minTot} min`;
+        document.getElementById("statBlocos").textContent = concl.toLocaleString("pt-BR") + " / " + tot.toLocaleString("pt-BR");
+        document.getElementById("statMinutos").textContent = minDub + " / " + minTot + " min";
         document.getElementById("statFila").textContent = (c.disponivel_fila || 0).toLocaleString("pt-BR");
         document.getElementById("statTotal").textContent = (c.total_doado || 0).toLocaleString("pt-BR");
         document.getElementById("totalApoiadores").textContent = c.total_apoiadores || 0;
@@ -380,7 +380,7 @@
           `).join("");
         }
       } catch (e) {
-        document.getElementById("statusBadge").textContent = "Prólogo 100% Concluído • Dublando Cap. 1: Perseguição de Barco";
+        console.error(e);
       }
     }
 
