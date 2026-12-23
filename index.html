@@ -174,7 +174,7 @@
       loading="lazy">
     </iframe>
   </div>
-  <script>
+    <script>
     (function () {
       var f = document.getElementById("livepix-meta-frame");
       var w = document.getElementById("livepix-meta-wrap");
@@ -182,8 +182,8 @@
       function ajustar() {
         var s = Math.min(1, w.clientWidth / 800);
         f.style.transform = "translateX(-50%) scale(" + s + ")";
-        f.style.top = (-180 * s) + "px";
-        w.style.height = Math.round(220 * s) + "px";
+        f.style.top = (-155 * s) + "px";
+        w.style.height = Math.round(260 * s) + "px";
       }
       window.addEventListener("resize", ajustar);
       ajustar();
