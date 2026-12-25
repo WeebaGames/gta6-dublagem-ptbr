@@ -147,7 +147,39 @@
         <div class="stat"><span>Total Apoiado</span><strong id="statTotal">...</strong></div>
       </div>
     </section>
-    
+
+    <section style="max-width: 860px; margin: 18px auto; padding: 18px 20px; background: #14161d; border: 1px solid #2a2f3d; border-radius: 12px; font-family: sans-serif; color: #ffffff;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap;">
+    <strong style="font-size: 1.05rem;">🎬 Cutscenes do Capítulo 1 (PT-BR)</strong>
+    <span id="cut-progresso-texto" style="font-size: 0.92rem; color: #00d084; font-weight: 700;">Carregando...</span>
+  </div>
+
+  <div style="width: 100%; height: 18px; background: #0b0d12; border-radius: 999px; overflow: hidden; border: 1px solid #2a2f3d;">
+    <div id="cut-progresso-barra" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00d084, #00a8ff); transition: width 0.5s ease;"></div>
+  </div>
+
+  <p id="cut-progresso-detalhe" style="margin: 8px 0 0; font-size: 0.85rem; color: #b5bccf;">Sincronizando com a planilha...</p>
+</section>
+
+<script>
+(function () {
+  var sheetId = "1cuXcOj7P99vhNf_vKjag8Lu9SqmpOzbEFl0bK_k6qDM";
+  var url = "https:/" + "/docs.google" + ".com/spreadsheets/d/" + sheetId + "/gviz/tq?tqx=out:csv&sheet=Cutscenes";
+  fetch(url).then(function (r) { return r.text(); }).then(function (txt) {
+    var linhas = txt.trim().split(/\r?\n/);
+    if (linhas.length < 2) return;
+    var cols = linhas[1].replace(/^"|"$/g, "").split('","');
+    var feitas = parseInt(cols[0] || "0", 10);
+    var totais = parseInt(cols[1] || "49", 10);
+    var tempo  = (cols[2] || "00:00").replace(/^'/, "");
+    var pct    = totais > 0 ? Math.min(100, (feitas / totais) * 100).toFixed(1) : "0.0";
+    document.getElementById("cut-progresso-barra").style.width = pct + "%";
+    document.getElementById("cut-progresso-texto").textContent = feitas + " / " + totais + " cutscenes (" + pct + "%)";
+    document.getElementById("cut-progresso-detalhe").textContent = "Duração dublada: " + tempo + " • Atualizado automaticamente";
+  }).catch(function () {});
+})();
+</script>
+
     <section class="card highlight-pix">
       <h2><span>Apoiar o Projeto via Pix</span><span class="badge">LivePix • @weebagames</span></h2>
       <div class="pix-grid">
